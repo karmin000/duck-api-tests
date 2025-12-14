@@ -5,6 +5,8 @@ import autotests.payloads.BodyCreateDuck;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.testng.annotations.Optional;
@@ -13,32 +15,40 @@ import org.testng.annotations.Test;
 import static com.consol.citrus.dsl.JsonPathSupport.jsonPath;
 import static com.consol.citrus.http.actions.HttpActionBuilder.http;
 
+@Epic("Duck Controller")
+@Feature("Create")
 public class DuckCreateTest extends DuckActionsClient {
     @Test(description = "Проверка создания уточки с material rubber")
     @CitrusTest
     public void createRubberDuck(@Optional @CitrusResource TestCaseRunner runner) {
-        BodyCreateDuck duckProperties = new BodyCreateDuck();
-        duckProperties.setColor("red");
-        duckProperties.setHeight(0.20);
-        duckProperties.setMaterial("rubber");
-        duckProperties.setSound("quack");
-        duckProperties.setWingsState(BodyCreateDuck.WingsState.ACTIVE);
+        BodyCreateDuck duckProperties = new BodyCreateDuck() {{
+            setColor("red");
+            setHeight(0.20);
+            setMaterial("rubber");
+            setSound("quack");
+            setWingsState(BodyCreateDuck.WingsState.ACTIVE);
+        }};
 
+        String duckId = "10";
         duckCreate(runner, duckProperties);
+
         validateResponse(runner, "red", 0.20, "rubber", "quack", "ACTIVE");
     }
 
     @Test(description = "Проверка создания уточки с material wood")
     @CitrusTest
     public void createWoodDuck(@Optional @CitrusResource TestCaseRunner runner) {
-        BodyCreateDuck duckProperties = new BodyCreateDuck();
-        duckProperties.setColor("yellow");
-        duckProperties.setHeight(0.10);
-        duckProperties.setMaterial("wood");
-        duckProperties.setSound("quack");
-        duckProperties.setWingsState(BodyCreateDuck.WingsState.FIXED);
+        BodyCreateDuck duckProperties = new BodyCreateDuck() {{
+            setColor("yellow");
+            setHeight(0.10);
+            setMaterial("wood");
+            setSound("quack");
+            setWingsState(BodyCreateDuck.WingsState.FIXED);
+        }};
 
+        String duckId = "11";
         duckCreate(runner, duckProperties);
+
         validateResponse(runner, "yellow", 0.10, "wood", "quack", "FIXED");
     }
 
